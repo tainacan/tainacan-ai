@@ -684,8 +684,14 @@ class CoreAI {
         }
     }
 
+    /**
+     * Whether the builder accepts a call to the given method.
+     *
+     * Uses is_callable() instead of method_exists() because the WordPress 7
+     * WP_AI_Client_Prompt_Builder exposes its using_*() methods through __call().
+     */
     private static function builderHas(object $builder, string $method): bool {
-        return is_object($builder) && method_exists($builder, $method);
+        return is_callable([$builder, $method]);
     }
 
     private static function builderUsingSystemInstruction(object $builder, string $system_instruction): void {
